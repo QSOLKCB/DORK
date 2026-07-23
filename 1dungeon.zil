@@ -1,14 +1,12 @@
 "1DUNGEON for
-        Dork: A Meme‑Dungeon of Late‑Stage Internet
-    Based on Zork I by Infocom and thoroughly polluted with cursed memes.
-    © 2025 QSOL‑IMC.  All rights reserved.  Released under the MIT license."
+        DORK: The Great Under-Moderated Internet
+    Based on Zork I and thoroughly polluted with cursed internet debris.
+    DORK modifications (c) 2026 QSOL-IMC. Released under the MIT license."
 
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 
-; In DORK we collect clout rather than mere score.  Increase the max to a suitably
-; internet‑worthy number.
-<GLOBAL SCORE-MAX 420>
-; <GLOBAL CLOUT-MAX 420> ; uncomment to track clout separately if desired.
+;"Keep Zork's original 350-point scale so combat and victory math still work."
+<GLOBAL SCORE-MAX 350>
 
 <GLOBAL FALSE-FLAG <>>
 
@@ -94,58 +92,82 @@
 	(ACTION WATER-F)
 	(SIZE 4)>
 
-; ---------------------------------------------------------------------------
-; Meme artifacts unique to DORK.  These objects live in the living room when
-; the game begins and serve no practical purpose beyond humor.
-; ---------------------------------------------------------------------------
+;"DORK artifacts: cursed onboarding equipment for the modern internet."
 
 <OBJECT QUOTE-TWEET-AMULET
     (IN LIVING-ROOM)
     (SYNONYM AMULET QUOTE TWEET)
-    (DESC "enraged quote‑tweet amulet")
-    (FLAGS TAKEBIT)
+    (ADJECTIVE ENRAGED CURSED)
+    (DESC "enraged quote-tweet amulet")
+    (FLAGS TAKEBIT READBIT)
+    (FDESC
+"An enraged quote-tweet amulet vibrates on the floor, furious about context.")
     (TEXT
- "This shiny amulet pulses with chaotic energy.  When worn it compels you to
- quote‑tweet the worst takes imaginable.")>
+"This shiny amulet converts any statement into a worse statement with your
+name attached. Its inscription reads: CONTEXT SOLD SEPARATELY.")
+    (SIZE 2)>
 
 <OBJECT COPYPASTA-TABLET
     (IN LIVING-ROOM)
-    (SYNONYM TABLET COPYPASTA COPYP ASTA)
+    (SYNONYM TABLET COPYPA PASTA)
+    (ADJECTIVE ANCIENT VIRAL)
     (DESC "ancient copypasta tablet")
     (FLAGS TAKEBIT READBIT)
+    (FDESC
+"An ancient copypasta tablet rests here, already reposted by three empires.")
     (TEXT
- "An ancient stone tablet covered in barely legible ASCII text.  It appears
- to be a relic from an era when \"rage faces\" ruled the land.")>
+"The tablet contains four thousand identical runes followed by the words:
+I AM NOT READING ALL THAT, BUT I AM HAPPY FOR YOU OR SORRY THAT HAPPENED.")
+    (SIZE 12)>
 
 <OBJECT NFT-ROCK
     (IN LIVING-ROOM)
     (SYNONYM NFT ROCK JPEG)
     (DESC "NFT of a JPEG of a rock")
-    (FLAGS TAKEBIT)
+    (FLAGS TAKEBIT READBIT)
+    (FDESC
+"A perfectly ordinary rock sits behind an extraordinarily complicated receipt.")
     (TEXT
- "A certificate proving ownership of a low‑resolution image of a rock.  It
- emits a faint smell of burnt GPU and bad investments.")>
+"The certificate proves that you own a hyperlink to a JPEG of a photograph
+of this rock. The rock has retained more value than the certificate.")
+    (SIZE 25)>
+
+<OBJECT TERMS-SCROLL
+    (IN LIVING-ROOM)
+    (SYNONYM SCROLL TERMS LICENSE)
+    (ADJECTIVE ENDLESS LEGAL)
+    (DESC "endless terms-of-service scroll")
+    (FLAGS TAKEBIT READBIT)
+    (FDESC
+"An endless terms-of-service scroll crosses the room and disappears under a rug.")
+    (TEXT
+"By reading this sentence you agree to binding arbitration in the Land of
+the Living Dead. To decline, stop having eyes.")
+    (SIZE 8)>
 
 <OBJECT BRAND-PALADIN
     (IN LIVING-ROOM)
-    (SYNONYM PALADIN BRAND INTERN)
+    (SYNONYM PALADIN INTERN MAN)
+    (ADJECTIVE BRAND JUNIOR)
     (DESC "brand intern paladin")
-    (FLAGS NDESCBIT ACTORBIT)
+    (FLAGS ACTORBIT)
+    (LDESC
+"A brand intern paladin guards nothing in particular with tremendous confidence.")
     (ACTION BRAND-PALADIN-F)>
 
-; Routine for interacting with the brand paladin.  He mostly reacts with
-; corporate enthusiasm.
+;"The brand paladin has one approved sentence and several unapproved emotions."
 <ROUTINE BRAND-PALADIN-F ()
     <COND (<VERB? EXAMINE FIND>
            <TELL
-"Clad in ill‑fitting armor adorned with logos, this paladin is sworn to
- uphold brand guidelines above all else." CR>)
-          (<VERB? TALK TELL HELLO>
+"Clad in ill-fitting armor covered in logos, the paladin has sworn to
+protect the brand from tone, wit, risk, verbs, and customers." CR>)
+          (<VERB? TELL HELLO>
            <TELL
-\"Remember to like and subscribe!\" the paladin intones with forced
- cheerfulness.  He doesn't seem particularly threatening." CR>)
+"\"Remember to like and subscribe,\" the paladin says with the haunted
+cheerfulness of a man whose smile has quarterly targets." CR>)
           (T
-           <TELL "The brand paladin stares blankly, awaiting his next meme assignment." CR>)>>
+           <TELL
+"The brand paladin files your interaction under ENGAGEMENT and awaits orders." CR>)>>
 
 <OBJECT	KITCHEN-WINDOW
 	(IN LOCAL-GLOBALS)
@@ -236,9 +258,9 @@ It appears to be grinning at you rather nastily.")
 
 <OBJECT AXE
 	(IN TROLL)
-	(SYNONYM AXE AX)
-	(ADJECTIVE BLOODY)
-	(DESC "bloody axe")
+	(SYNONYM AXE AX BANHAM)
+	(ADJECTIVE BLOODY POLICY)
+	(DESC "legacy banhammer")
 	(FLAGS WEAPONBIT TRYTAKEBIT TAKEBIT NDESCBIT)
 	(ACTION AXE-F)
 	(SIZE 25)>
@@ -627,11 +649,14 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(FLAGS READBIT TAKEBIT BURNBIT)
 	(LDESC "A small leaflet is on the ground.")
 	(TEXT
-"\"WELCOME TO ZORK!|
+"\"WELCOME TO DORK!|
 |
-ZORK is a game of adventure, danger, and low cunning. In it you
-will explore some of the most amazing territory ever seen by mortals.
-No computer should be without one!\"")
+DORK is a game of adventure, danger, and catastrophic online judgment.
+It contains no microtransactions because the payment processor requires
+TLS 1.2 and this virtual machine considers 1983 dangerously futuristic.|
+|
+By opening this mailbox you accepted 418 pages of terms. No computer
+should be without DORK, especially one with 32 kilobytes of RAM!\"")
 	(SIZE 2)>
 
 <OBJECT LEAK
@@ -1065,7 +1090,7 @@ against one wall. He is armed with a deadly stiletto.")
 "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception
 desk.")
 	(TEXT
-"\"	Flood Control Dam #3|
+"\"  Flood Control Dam #3|
 |
 FCD#3 was constructed in year 783 of the Great Underground Empire to
 harness the mighty Frigid River. This work was supported by a grant of
@@ -1092,14 +1117,14 @@ on your right that...." )>
 
 <OBJECT TROLL
 	(IN TROLL-ROOM)
-	(SYNONYM TROLL)
-	(ADJECTIVE NASTY)
-	(DESC "troll")
+	(SYNONYM TROLL MODERATOR MOD)
+	(ADJECTIVE NASTY CONTENT)
+	(DESC "content moderator troll")
 	(FLAGS ACTORBIT OPENBIT TRYTAKEBIT)
 	(ACTION TROLL-FCN)
 	(LDESC
-"A nasty-looking troll, brandishing a bloody axe, blocks all passages
-out of the room.")
+"A content moderator troll brandishes a legacy banhammer and blocks all
+passages for violating a policy he cannot show you.")
 	(STRENGTH 2)>
 
 <OBJECT TRUNK
@@ -1128,7 +1153,7 @@ out of the room.")
 	(SIZE 5)
 	(TEXT
 "---> Frobozz Magic Gunk Company <---|
-	  All-Purpose Gunk")>
+      All-Purpose Gunk")>
 
 <OBJECT PUTTY
 	(IN TUBE)
@@ -1594,7 +1619,7 @@ you could get back down.")
 
 <ROOM MAZE-1
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of twisty little microservices, all returning 503.")
       (DESC "Maze")
       (EAST TO TROLL-ROOM)
       (NORTH TO MAZE-1)
@@ -1604,7 +1629,8 @@ you could get back down.")
 
 <ROOM MAZE-2
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC
+"This is a maze of node_modules directories, each larger than the dungeon.")
       (DESC "Maze")
       (SOUTH TO MAZE-1)
       (DOWN PER MAZE-DIODES) ;"to MAZE-4"
@@ -1613,7 +1639,7 @@ you could get back down.")
 
 <ROOM MAZE-3
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of subscription dialogs, all offering MAYBE LATER.")
       (DESC "Maze")
       (WEST TO MAZE-2)
       (NORTH TO MAZE-4)
@@ -1622,7 +1648,7 @@ you could get back down.")
 
 <ROOM MAZE-4
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of YAML files, each supposedly self-documenting.")
       (DESC "Maze")
       (WEST TO MAZE-3)
       (NORTH TO MAZE-1)
@@ -1632,14 +1658,15 @@ you could get back down.")
 <ROOM DEAD-END-1
       (IN ROOMS)
       (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (LDESC "The product roadmap ends here. It remains on schedule.")
       (SOUTH TO MAZE-4)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-5
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.
-A skeleton, probably the remains of a luckless adventurer, lies here.")
+      (LDESC
+"This is a maze of stack traces, all blaming line 1.
+A skeleton lies here. It appears to have waited for the build to finish.")
       (DESC "Maze")
       (EAST TO DEAD-END-2)
       (NORTH TO MAZE-3)
@@ -1649,13 +1676,13 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 <ROOM DEAD-END-2
       (IN ROOMS)
       (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (LDESC "404: Passage Not Found. The passage may have moved permanently.")
       (WEST TO MAZE-5)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-6
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of container layers, each holding the same binary.")
       (DESC "Maze")
       (DOWN TO MAZE-5)
       (EAST TO MAZE-7)
@@ -1665,7 +1692,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-7
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of cookie banners. None of the REJECT buttons work.")
       (DESC "Maze")
       (UP TO MAZE-14)
       (WEST TO MAZE-6)
@@ -1676,7 +1703,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-8
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC
+"This is a maze of sprint boards, all permanently ninety percent complete.")
       (DESC "Maze")
       (NE TO MAZE-7)
       (WEST TO MAZE-8)
@@ -1686,13 +1714,13 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 <ROOM DEAD-END-3
       (IN ROOMS)
       (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (LDESC "This corridor was deprecated without replacement.")
       (NORTH TO MAZE-8)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-9
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of REST endpoints, none of them especially RESTful.")
       (DESC "Maze")
       (NORTH TO MAZE-6)
       (DOWN PER MAZE-DIODES) ;"to MAZE-11"
@@ -1704,7 +1732,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-10
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of abstractions. Each forwards you to the next.")
       (DESC "Maze")
       (EAST TO MAZE-9)
       (WEST TO MAZE-13)
@@ -1713,7 +1741,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-11
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of green dashboards. The dungeon is visibly on fire.")
       (DESC "Maze")
        (NE TO GRATING-ROOM)
       (DOWN TO MAZE-10)
@@ -1733,7 +1761,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-12
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of AI wrappers, all calling the same API.")
       (DESC "Maze")
       (DOWN PER MAZE-DIODES) ;"to MAZE-5"
       (SW TO MAZE-11)
@@ -1745,13 +1773,13 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 <ROOM DEAD-END-4
       (IN ROOMS)
       (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (LDESC "You have reached the end of the free tier.")
       (SOUTH TO MAZE-12)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-13
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of package managers, all blaming another lockfile.")
       (DESC "Maze")
       (EAST TO MAZE-9)
       (DOWN TO MAZE-12)
@@ -1761,7 +1789,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-14
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of design systems, each using a different grey.")
       (DESC "Maze")
        (WEST TO MAZE-15)
       (NW TO MAZE-14)
@@ -1771,7 +1799,7 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-15
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
+      (LDESC "This is a maze of cloud regions. Somehow they are all us-east-1.")
       (DESC "Maze")
       (WEST TO MAZE-14)
       (SOUTH TO MAZE-7)

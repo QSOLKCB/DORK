@@ -1,51 +1,95 @@
-# Dork: A Meme‑Dungeon of Late‑Stage Internet (Fork of Zork I)
+# DORK v2.0.0: The Great Under-Moderated Internet
 
-Dork is a deranged, meme‑infected fork of the original Zork I source.  It
-transforms the Great Underground Empire into the Great Under‑Moderated Internet,
-peppering the world with cursed artifacts, reply guys and brand paladins.  This
-repository is based on the public Infocom source release and has been modified
-to inject late‑stage internet humor throughout.
+[![Compile DORK](https://github.com/QSOLKCB/DORK/actions/workflows/build.yml/badge.svg)](https://github.com/QSOLKCB/DORK/actions/workflows/build.yml)
 
-Further information on Zork I:
+> A fully functional Zork parody in which the monsters are familiar, the
+> internet is cursed, and the compiler is older than most opinions about
+> software architecture.
 
-* [Wikipedia](https://en.wikipedia.org/wiki/Zork_I)
-* [The Digital Antiquarian](https://www.filfre.net/2012/01/selling-zork/)
-* [The Interactive Fiction Database](https://ifdb.tads.org/viewgame?id=0dbnusxunq7fw5ro)
-* [The Infocom Gallery](http://gallery.guetech.org/zork1/zork1.html)
-* [IFWiki](http://www.ifwiki.org/index.php/Zork_I)
+DORK is a meme-infected fork of the open-source **Zork I** source. It turns the
+Great Underground Empire into the Great Under-Moderated Internet using actual
+ZIL and an actual Z-machine v3 story file. This is not a browser app wearing a
+green terminal filter. It is 1980s interactive-fiction technology doing useful
+work and making modern software look needlessly dramatic.
 
-__What is this Repository?__
+The previous `dork1.z3` was only a renamed original Zork story file. The edited
+source also contained a malformed string and invalid comments, so it could not
+produce a real DORK build. v2.0.0 fixes the source, proves the build in CI, and
+generates a genuine playable DORK story.
 
-This repository contains a modified copy of the Infocom game “Zork I,” adapted
-into “Dork.”  It preserves the original structure and files, all written in
-ZIL (Zork Implementation Language), a refactoring of MDL (Muddle), itself a
-dialect of LISP created by MIT students and staff.  The modifications are
-commented inline and marked where possible.
+## Play
 
-The source code was contributed anonymously and represents a snapshot of the Infocom development system at time of shutdown - there is no remaining way to compare it against any official version as of this writing, and so it should be considered canonical, but not necessarily the exact source code arrangement for production.
+Download [`dork1.z3`](dork1.z3) and open it with any Z-machine interpreter that
+supports version 3 story files, such as Frotz.
 
-__Basic Information on the Contents of This Repository__
+Useful commands after the ordinary Zork commands have failed to improve your
+online presence:
 
-It is mostly important to note that there is currently no known way to compile the
-source code in this repository into a final "Z-machine Interpreter Program" (ZIP)
-file using an official Infocom‑built compiler.  There is a user‑maintained
-compiler named [ZILF](http://zilf.io) that has been shown to successfully
-compile these .ZIL files with minor issues.  Use ZILF if you wish to build a
-playable Dork story file.
+```text
+SHITPOST
+RATIO
+MUTE
+LURK
+PROMPT
+DEPLOY
+SUBSCRIBE
+GRASS
+```
 
-Throughout its history, Infocom used a TOPS20 mainframe with a compiler (ZILCH) to create and edit language files - this repository is a mirror of the source code directory archive of Infocom but could represent years of difference from what was originally released.
+Highlights include:
 
-In general, Infocom games were created by taking previous Infocom source code, copying the directory, and making changes until the game worked the way the current Implementor needed. Structure, therefore, tended to follow from game to game and may or may not accurately reflect the actual function of the code.
+- a brand intern paladin whose smile has quarterly targets;
+- an NFT whose underlying rock has retained more value than the certificate;
+- an endless terms-of-service scroll with no meaningful opt-out;
+- a content moderator troll armed with a legacy banhammer;
+- synthetic clout and platform-status ranks;
+- the classic maze rebuilt from microservices, YAML, cookie banners,
+  `node_modules`, AI wrappers, green dashboards, and fourteen kinds of lockfile;
+- a payment system that cannot run because Z-machine v3 predates TLS by over a
+  decade.
 
-There are also multiple versions of the "Z-Machine" and code did change notably between the first years of Infocom and a decade later. Addition of graphics, sound and memory expansion are all slowly implemented over time.
+## Build
 
-__What is the Purpose of this Repository__
+DORK is tested with [ZILF 1.9](https://github.com/taradinoc/zilf/releases/tag/1.9).
+Install ZILF, then run:
 
-This collection is meant for education, discussion, historical work and now,
-possibly, for laughter.  It allows researchers, students and developers to study
-how code was made for these interactive fiction games, how the system dealt with
-input and processing, and how one might repurpose a forty‑year‑old adventure
-into a cursed meme machine.
+```sh
+make
+make verify
+```
 
-Researchers are encouraged to share their discoveries about the information in
-this source code, the history of Infocom, and the new Dork overlay.
+If ZILF is not on your `PATH`:
+
+```sh
+make ZILF=/path/to/zilf verify
+```
+
+The compiled story is written to `build/dork1.z3`. `make verify` checks that the
+artifact has a complete header and targets Z-machine version 3. GitHub Actions
+downloads the pinned Linux x64 ZILF archive, verifies its SHA-256 digest,
+compiles the story, checks the result, and publishes it as a workflow artifact.
+
+## What was broken
+
+Two bugs prevented the modified source from compiling:
+
+1. A dialogue line began with an escaped quote instead of a ZIL string. That
+   swallowed later source until the compiler reported an apparently unrelated
+   error around `Commandment #12592`.
+2. New prose used C-style line-comment assumptions. In ZIL, those semicolon
+   lines were parsed as code, culminating in the superb but unhelpful error
+   `GVAL: atom 'blocking' has no global value`.
+
+Both are fixed, and the game is compiled on every push and pull request so the
+dungeon cannot quietly become a README attached to an unrelated binary again.
+
+## Source and license
+
+The original game was written by Marc Blank, Dave Lebling, Bruce Daniels, and
+Tim Anderson and published by Infocom. Microsoft released the historical Zork I
+source under the MIT License in 2025. DORK's modifications are also distributed
+under the repository's [MIT License](LICENSE).
+
+This parody is provided for education, preservation, experimentation, and the
+important scientific question: how much internet nonsense can fit inside a
+Z-machine story file?

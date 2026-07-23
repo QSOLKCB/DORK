@@ -1,10 +1,12 @@
-; Updated for DORK - a meme-laden fork of the classic Zork source.
+;"DORK v2.0.0 - a meme-laden fork of the classic Zork source."
 "DORK for
-        Dork: A Meme‑Dungeon of Late‑Stage Internet
-    This fork is based on the original Zork I source by Infocom.
-    © 2025 QSOL‑IMC.  All rights reserved.  Released under the MIT license."
+        The Great Under-Moderated Internet
+    Based on the open-source Zork I source.
+    DORK modifications (c) 2026 QSOL-IMC. Released under the MIT license."
 
 <VERSION ZIP>
+
+<CONSTANT RELEASEID 200>
 
 <SETG ZORK-NUMBER 1>
 
@@ -13,7 +15,7 @@
 <OR <GASSIGNED? ZILCH>
     <SETG WBREAKS <STRING !\" !,WBREAKS>>>
 
-<PRINC "Renovated DORK: A Meme‑Dungeon of the Internet
+<PRINC "Compiling DORK v2.0.0 with technology older than your tech lead
 ">
 
 <FREQUENT-WORDS?>
