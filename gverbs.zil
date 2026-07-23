@@ -96,20 +96,9 @@ game position, or end this session of the game?|
 	<RTRUE>>
 
 <ROUTINE V-VERSION ("AUX" (CNT 17))
-	%<COND (<==? ,ZORK-NUMBER 1>
-       '<TELL "DORK: A Meme‑Dungeon of the Internet|
-Infocom interactive fiction remixed into a meme‑dungeon by QSOL‑IMC|
-Based on Zork I. Copyright (c) 1981–1986 Infocom; modifications © 2025">)
-	       (<==? ,ZORK-NUMBER 2>
-		'<TELL "ZORK II: The Wizard of Frobozz|
-Infocom interactive fiction - a fantasy story|
-Copyright (c) 1981, 1982, 1983, 1986">)
-	       (<==? ,ZORK-NUMBER 3>
-		'<TELL "ZORK III: The Dungeon Master|
-Infocom interactive fiction - a fantasy story|
-Copyright 1982, 1983, 1984, 1986">)>
-	<TELL " Infocom, Inc. All rights reserved." CR>
-	<TELL "ZORK is a registered trademark of Infocom, Inc.|
+	<TELL "DORK v2.0.0: The Great Under-Moderated Internet|
+A Zork I parody running on a virtual machine older than your framework.|
+Original Zork I source released under MIT; DORK modifications (c) 2026 QSOL-IMC.|
 Release ">
 	<PRINTN <BAND <GET 0 1> *3777*>>
 	<TELL " / Serial number ">
@@ -2216,20 +2205,48 @@ stumbled into an authentic grue lair!">))
 	        "Too late for that."
 	        "Have your eyes checked.">>
 
-; ---------------------------------------------------------------------------
-; DORK-specific verbs.  These routines handle meme-centric actions such as
-; shitposting, blocking and ratioing.  They don't materially change game
-; state but provide color commentary.
-; ---------------------------------------------------------------------------
+;"DORK-specific verbs. They damage dignity, not game state."
+
+<GLOBAL CLOUT 0>
 
 <ROUTINE V-SHITPOST ()
-    <TELL "You unleash a deeply cursed post. Somewhere, a brand account steals it." CR>>
+    <SETG CLOUT <+ ,CLOUT 1>>
+    <TELL
+"You publish a deeply cursed post. One bot likes it, a brand account steals
+it, and a stranger explains your own joke to you. Your synthetic clout is now "
+N ,CLOUT "." CR>>
 
 <ROUTINE V-RATIO ()
-    <TELL "You attempt to ratio, but the algorithm is indifferent." CR>>
+    <COND (<G? ,CLOUT 0> <SETG CLOUT <- ,CLOUT 1>>)>
+    <TELL
+"You attempt a ratio. Your reply gets two likes and 14,000 impressions.
+The other account sells a course about defeating you. Synthetic clout: "
+N ,CLOUT "." CR>>
 
-<ROUTINE V-BLOCK ()
-    <TELL "With a flick of your wrist you block the offending account, basking in smugness." CR>>
+<ROUTINE V-MUTE ()
+    <TELL
+"You mute the entire dungeon. It continues recommending itself in silence." CR>>
 
 <ROUTINE V-LURK ()
-    <TELL "You decide to silently lurk, consuming content without contributing." CR>>
+    <TELL
+"You silently consume fourteen rooms of content and retain none of it." CR>>
+
+<ROUTINE V-PROMPT ()
+    <TELL
+"The brass oracle apologizes, refuses a harmless request, then confidently
+cites a room that does not exist." CR>>
+
+<ROUTINE V-DEPLOY ()
+    <TELL
+"You deploy directly to production. Production is a PDP-10 under somebody's
+desk. It was already on fire, so your change is marked successful." CR>>
+
+<ROUTINE V-SUBSCRIBE ()
+    <TELL
+"You subscribe. The first seven moves are free; after that it costs fourteen
+zorkmids per turn to regain features the dungeon previously included." CR>>
+
+<ROUTINE V-GRASS ()
+    <TELL
+"You touch grass. An achievement appears asking you to share this event with
+people who were already outside." CR>>

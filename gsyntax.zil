@@ -561,17 +561,15 @@
 
 <SYNTAX ZORK = V-ZORK>
 
-; ---------------------------------------------------------------------------
-; DORK-specific meme verbs.  These map player input to custom routines in
-; GVERBS.ZIL.  They take no direct objects.
-; ---------------------------------------------------------------------------
+;"DORK-specific commands for behaving badly on a thirty-year-old network."
 
 <SYNTAX SHITPOST = V-SHITPOST>
 <SYNTAX RATIO = V-RATIO>
-<SYNTAX BLOCK = V-BLOCK>
+<SYNTAX MUTE = V-MUTE>
 <SYNTAX LURK = V-LURK>
+<SYNTAX PROMPT = V-PROMPT>
+<SYNTAX DEPLOY = V-DEPLOY>
+<SYNTAX SUBSCRIBE = V-SUBSCRIBE>
+<SYNTAX GRASS = V-GRASS>
 
-<SYNONYM SHITPOST SHITPOSTING POST>
-<SYNONYM RATIO RATIOED RATIOING>
-<SYNONYM BLOCK BLOCKS BLOCKING>
-<SYNONYM LURK LURKING LURKER>
+<SYNONYM SHITPOST POST>

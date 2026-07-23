@@ -1,14 +1,15 @@
 "1ACTIONS for
-	        Zork I: The Great Underground Empire
-	(c) Copyright 1983 Infocom, Inc. All Rights Reserved."
+	        DORK: The Great Under-Moderated Internet
+	Based on the open-source Zork I source."
 
 "SUBTITLE THE WHITE HOUSE"
 
 <ROUTINE WEST-HOUSE (RARG)
 	 <COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL
-"You are standing in an open field west of a white house, with a boarded
-front door.">
+"You are standing in an open field west of a white house. The front door
+has been boarded up after a failed pivot to doors-as-a-service. The house
+contains no JavaScript and nevertheless appears immediately.">
 		<COND (,WON-FLAG
 		       <TELL
 " A secret path leads southwest into the forest.">)>
@@ -386,7 +387,7 @@ It is clear that the owners must have been extremely wealthy." CR>)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	       <TELL
 "You are in the kitchen of the white house. A table seems to
-have been used recently for the preparation of food. A passage
+have been used recently for the preparation of artisanal content. A passage
 leads to the west and a dark staircase can be seen leading
 upward. A dark chimney leads down and to the east is a small
 window which is ">
@@ -449,7 +450,8 @@ ZORK: The Great Underground Empire.|" CR>)>
 <ROUTINE LIVING-ROOM-FCN (RARG "AUX" RUG? TC)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	       <TELL
-"You are in the living room. There is a doorway to the east">
+"You are in the living room, now serving as an involuntary creator economy.
+There is a doorway to the east">
 	       <COND (,MAGIC-FLAG
 		      <TELL
 ". To the
@@ -640,7 +642,8 @@ uncomfortable, you stand up again." CR>)
 <ROUTINE TROLL-FCN ("OPTIONAL" (MODE <>))
 	 <COND (<VERB? TELL>
 		<SETG P-CONT <>>
-		<TELL "The troll isn't much of a conversationalist." CR>)
+		<TELL
+"The moderator cites COMMUNITY STANDARDS and refuses to identify the rule." CR>)
 	       (<EQUAL? .MODE ,F-BUSY?>
 		<COND (<IN? ,AXE ,TROLL> <>)
 		      (<AND <IN? ,AXE ,HERE> <PROB 75 90>>
@@ -648,19 +651,18 @@ uncomfortable, you stand up again." CR>)
 		       <FCLEAR ,AXE ,WEAPONBIT>
 		       <MOVE ,AXE ,TROLL>
 		       <PUTP ,TROLL ,P?LDESC
-"A nasty-looking troll, brandishing a bloody axe, blocks all passages out
-of the room.">
+"A content moderator troll brandishes a legacy banhammer and blocks all
+passages for violating a policy he cannot show you.">
 		       <AND <IN? ,TROLL ,HERE>
 			    <TELL
-"The troll, angered and humiliated, recovers his weapon. He appears to have
-an axe to grind with you." CR>>
+"The moderator recovers his legacy banhammer. Your appeal has been reviewed
+by the moderator and found to disagree with the moderator." CR>>
 		      T)
 		     (<IN? ,TROLL ,HERE>
 		      <PUTP ,TROLL ,P?LDESC
-"A pathetically babbling troll is here.">
+"A disarmed content moderator is composing a very long policy thread.">
 		      <TELL
-"The troll, disarmed, cowers in terror, pleading for his life in
-the guttural tongue of the trolls." CR>
+"The disarmed moderator explains that context is not currently supported." CR>
 		      T)>)
 	      (<EQUAL? .MODE ,F-DEAD>
 	       <COND (<IN? ,AXE ,TROLL>
@@ -675,8 +677,8 @@ the guttural tongue of the trolls." CR>
 		      <FCLEAR ,AXE ,NDESCBIT>
 		      <FSET ,AXE ,WEAPONBIT>)>
 	       <PUTP ,TROLL ,P?LDESC
-"An unconscious troll is sprawled on the floor. All passages
-out of the room are open.">
+"An unconscious moderator is sprawled on the floor. For one glorious moment,
+all passages are available in your region.">
 	       <SETG TROLL-FLAG T>)
 	      (<EQUAL? .MODE ,F-CONSCIOUS>
 	       <COND (<IN? ,TROLL ,HERE>
@@ -685,18 +687,18 @@ out of the room are open.">
 "The troll stirs, quickly resuming a fighting stance." CR>)>
 	       <COND (<IN? ,AXE ,TROLL>
 		      <PUTP ,TROLL ,P?LDESC
-"A nasty-looking troll, brandishing a bloody axe, blocks
-all passages out of the room.">)
+"A content moderator troll brandishes a legacy banhammer and blocks
+all passages under an unpublished rule.">)
 		     (<IN? ,AXE ,TROLL-ROOM>
 		      <FSET ,AXE ,NDESCBIT>
 		      <FCLEAR ,AXE ,WEAPONBIT>
 		      <MOVE ,AXE ,TROLL>
 		      <PUTP ,TROLL ,P?LDESC
-"A nasty-looking troll, brandishing a bloody axe, blocks
-all passages out of the room.">)
+"A content moderator troll brandishes a legacy banhammer and blocks
+all passages under an unpublished rule.">)
 		     (T
 		      <PUTP ,TROLL ,P?LDESC
-"A troll is here.">)>
+"A content moderator is here, searching for context to remove.">)>
 	       <SETG TROLL-FLAG <>>)
 	      (<EQUAL? .MODE ,F-FIRST?>
 	       <COND (<PROB 33>
@@ -4025,21 +4027,21 @@ valueless." CR>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
 	 #DECL ((ASK?) <OR ATOM FALSE>)
-	 <TELL "Your score is ">
+	 <TELL "Your clout score is ">
 	 <TELL N ,SCORE>
 	 <TELL " (total of 350 points), in ">
 	 <TELL N ,MOVES>
 	 <COND (<1? ,MOVES> <TELL " move.">) (ELSE <TELL " moves.">)>
 	 <CRLF>
-	 <TELL "This gives you the rank of ">
-	 <COND (<EQUAL? ,SCORE 350> <TELL "Master Adventurer">)
-	       (<G? ,SCORE 330> <TELL "Wizard">)
-	       (<G? ,SCORE 300> <TELL "Master">)
-	       (<G? ,SCORE 200> <TELL "Adventurer">)
-	       (<G? ,SCORE 100> <TELL "Junior Adventurer">)
-	       (<G? ,SCORE 50> <TELL "Novice Adventurer">)
-	       (<G? ,SCORE 25> <TELL "Amateur Adventurer">)
-	       (T <TELL "Beginner">)>
+	 <TELL "This gives you the platform status of ">
+	 <COND (<EQUAL? ,SCORE 350> <TELL "Main Character">)
+	       (<G? ,SCORE 330> <TELL "Algorithmically Favored">)
+	       (<G? ,SCORE 300> <TELL "Verified Thought Leader">)
+	       (<G? ,SCORE 200> <TELL "Micro-Influencer">)
+	       (<G? ,SCORE 100> <TELL "Reply Guy">)
+	       (<G? ,SCORE 50> <TELL "Content Farmer">)
+	       (<G? ,SCORE 25> <TELL "Unpaid Moderator">)
+	       (T <TELL "Lurker with Zero Followers">)>
 	 <TELL "." CR>
 	 ,SCORE>
 

@@ -1,0 +1,42 @@
+name: Compile DORK
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    env:
+      ZILF_VERSION: 1.9.0
+      ZILF_SHA256: 06ff0e59eff6e6896fd9ce71d16c100365abbc537cf030f2bd31beb9384d0155
+
+    steps:
+      - name: Check out the dungeon
+        uses: actions/checkout@v4
+
+      - name: Install ZILF
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/zilf.tar.gz"
+          runtime="$RUNNER_TEMP/zilf"
+          curl -fL \
+            "https://github.com/taradinoc/zilf/releases/download/1.9/zilf-${ZILF_VERSION}-linux-x64.tar.gz" \
+            -o "$archive"
+          echo "${ZILF_SHA256}  ${archive}" | sha256sum --check
+          mkdir -p "$runtime"
+          tar --no-same-owner --strip-components=1 -xzf "$archive" -C "$runtime"
+
+      - name: Compile and verify DORK
+        run: make ZILF="$RUNNER_TEMP/zilf/bin/zilf" verify
+
+      - name: Preserve the cursed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dork1-z3
+          path: build/dork1.z3
+          if-no-files-found: error
